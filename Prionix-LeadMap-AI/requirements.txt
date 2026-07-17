@@ -5,4 +5,4 @@ requests
 openai
 beautifulsoup4
 lxml
-gunicorn
+gunicorn==23.0.0
