@@ -1,0 +1,211 @@
+{% for business in businesses %}
+
+
+
+<div class="business-card">
+
+
+
+    <h3>
+
+        {{ business.displayName.text }}
+
+    </h3>
+
+
+
+    <p>
+
+        📍
+
+        {{ business.formattedAddress }}
+
+    </p>
+
+
+
+    <p>
+
+        ⭐
+
+        {{ business.rating }}
+
+        ({{ business.userRatingCount }})
+
+    </p>
+
+
+
+    <p>
+
+        Category:
+
+        {{ business.primaryType }}
+
+    </p>
+
+
+
+    {% if business.has_website %}
+
+
+
+<p style="color:lightgreen">
+
+
+
+    🌐 Website Available
+
+
+
+</p>
+
+
+
+<a
+
+    href="{{ business.websiteUri }}"
+
+    target="_blank"
+
+>
+
+
+
+    Visit Website
+
+
+
+</a>
+
+
+
+{% else %}
+
+
+
+<p style="color:red">
+
+
+
+    ❌ No Website Found
+
+
+
+</p>
+
+
+
+<p>
+
+
+
+    🎯 Potential Lead for PrionixAI
+
+
+
+</p>
+
+
+
+{% endif %}
+
+    <p>
+
+
+
+        Lead Score:
+
+        {{ business.lead_score }}/100
+
+
+
+    </p>
+
+
+
+    <p>
+
+
+
+        Recommendation:
+
+
+
+        {{ business.recommendation|join(', ') }}
+
+
+
+    </p>
+
+
+
+    {% if business.googleMapsUri %}
+
+
+
+    <a
+
+        href="{{ business.googleMapsUri }}"
+
+        target="_blank"
+
+    >
+
+
+
+        Open Maps
+
+
+
+    </a>
+
+
+
+    {% endif %}
+
+
+
+</div>
+
+{% if business.phone %}
+
+
+
+<p>
+
+
+
+📞 {{ business.phone }}
+
+
+
+</p>
+
+
+
+{% else %}
+
+
+
+<p>
+
+
+
+📞 Number Not Available
+
+
+
+</p>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+{% endfor %}

@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="details-card">
+
+<h1>
+
+{{ business.name }}
+
+</h1>
+
+<p>
+
+⭐ Rating :
+
+{{ business.rating }}
+
+</p>
+
+<p>
+
+👥 Reviews :
+
+{{ business.user_ratings_total }}
+
+</p>
+
+<p>
+
+📍 Address :
+
+{{ business.formatted_address }}
+
+</p>
+
+<p>
+
+📞 Phone :
+
+{{ business.formatted_phone_number }}
+
+</p>
+
+<p>
+
+🌐 Website :
+
+{% if business.website %}
+
+<a
+href="{{ business.website }}"
+target="_blank"
+>
+
+Visit Website
+
+</a>
+
+{% else %}
+
+No Website
+
+{% endif %}
+
+</p>
+
+<a
+href="{{ business.url }}"
+target="_blank"
+>
+
+Open In Google Maps
+
+</a>
+
+</div>
+
+{% endblock %}

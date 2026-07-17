@@ -1,0 +1,8 @@
+Flask
+Flask-SQLAlchemy
+python-dotenv
+requests
+openai
+beautifulsoup4
+lxml
+gunicorn
